@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gujarat — Vibrant. Prosperous. Timeless.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --saffron: #FF8C42;
+      --crimson: #E63950;
+      --teal: #0F8B8D;
+      --gold: #FFC145;
+      --indigo: #1B1F3B;
+      --ivory: #FFF8ED;
+      --ink: #241B2F;
+      --display: 'Fraunces', serif;
+      --body: 'Manrope', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--body);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--saffron); color: #fff; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 5%;
+      background: rgba(255,248,237,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(27,31,59,0.08);
+    }
+    .logo {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.3px;
+    }
+    .logo span { color: var(--crimson); }
+    .nav-links { display: flex; gap: 32px; font-weight: 600; font-size: 14px; }
+    .nav-links a {
+      position: relative; padding: 4px 0;
+      transition: color .2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px;
+      background: var(--saffron); transition: width .25s ease;
+    }
+    .nav-links a:hover { color: var(--crimson); }
+    .nav-links a:hover::after { width: 100%; }
+    @media (max-width:720px) { .nav-links { display: none; } }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 80px 6% 60px;
+      background: linear-gradient(160deg, var(--crimson) 0%, var(--saffron) 55%, var(--gold) 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(255,255,255,0.5) 0, rgba(255,255,255,0.5) 3px, transparent 3.5px),
+        radial-gradient(circle at 42% 65%, rgba(255,255,255,0.35) 0, rgba(255,255,255,0.35) 2.5px, transparent 3px),
+        radial-gradient(circle at 78% 30%, rgba(255,255,255,0.45) 0, rgba(255,255,255,0.45) 3px, transparent 3.5px),
+        radial-gradient(circle at 65% 80%, rgba(255,255,255,0.3) 0, rgba(255,255,255,0.3) 2px, transparent 2.5px),
+        radial-gradient(circle at 25% 88%, rgba(255,255,255,0.4) 0, rgba(255,255,255,0.4) 2.5px, transparent 3px),
+        radial-gradient(circle at 90% 60%, rgba(255,255,255,0.35) 0, rgba(255,255,255,0.35) 2px, transparent 2.5px);
+      background-size: 140px 140px;
+      opacity: 0.7;
+      animation: driftDots 40s linear infinite;
+    }
+    @keyframes driftDots { from { background-position: 0 0; } to { background-position: 560px 280px; } }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 6px 16px; border-radius: 999px;
+      margin-bottom: 28px; position: relative; z-index: 2;
+      animation: fadeUp .8s ease both;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(40px, 8vw, 88px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      position: relative; z-index: 2;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.15);
+      animation: fadeUp .9s ease .1s both;
+    }
+    .hero h1 .gu {
+      display: block;
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 0.42em;
+      opacity: 0.92;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      max-width: 600px; margin: 26px auto 0;
+      font-size: 18px; line-height: 1.6;
+      position: relative; z-index: 2;
+      opacity: 0.95;
+      animation: fadeUp 1s ease .2s both;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    .scroll-cue {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      z-index: 2;
+      width: 22px; height: 34px; border: 2px solid rgba(255,255,255,0.7); border-radius: 14px;
+    }
+    .scroll-cue::before {
+      content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      width: 4px; height: 8px; background: #fff; border-radius: 2px;
+      animation: scrollDown 1.6s ease infinite;
+    }
+    @keyframes scrollDown { 0% { opacity: 1; top: 6px; } 70% { opacity: 0; top: 18px; } 100% { opacity: 0; top: 6px; } }
+
+    section { padding: 110px 6%; }
+    .section-head { max-width: 720px; margin: 0 auto 56px; text-align: center; }
+    .section-eyebrow {
+      font-family: var(--mono); font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--crimson); font-weight: 700; margin-bottom: 14px; display: block;
+    }
+    .section-head h2 {
+      font-family: var(--display); font-weight: 700;
+      font-size: clamp(32px, 4.5vw, 52px);
+      line-height: 1.08;
+    }
+    .section-head p {
+      margin-top: 16px; color: rgba(36,27,47,0.7); font-size: 17px; line-height: 1.6;
+    }
+
+    .divider {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 6% 0;
+    }
+    .divider span {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--gold);
+    }
+    .divider span:nth-child(2) { background: var(--crimson); width: 11px; height: 11px; }
+    .divider span:nth-child(3) { background: var(--teal); }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: rgba(27,31,59,0.15); max-width: 200px;
+    }
+
+    .img-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; max-width: 1200px; margin: 0 auto;
+    }
+    .img-card {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(27,31,59,0.07);
+      box-shadow: 0 2px 0 rgba(27,31,59,0.03);
+      transition: transform .3s ease, box-shadow .3s ease;
+      display: flex; flex-direction: column;
+      cursor: pointer;
+    }
+    .img-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(230,57,80,0.14); }
+    .img-card .img-wrap {
+      width: 100%; height: 220px; overflow: hidden;
+      background: #f0ede8;
+    }
+    .img-card .img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .img-card .card-body { padding: 20px 22px 26px; flex: 1; }
+    .img-card .card-body h3 {
+      font-family: var(--display); font-weight: 600; font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .img-card .card-body p {
+      font-size: 14px; line-height: 1.6; color: rgba(36,27,47,0.7);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .img-card .card-body .click-hint {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--crimson);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .culture-section { background: var(--indigo); color: #fff; }
+    .culture-section .section-eyebrow { color: var(--gold); }
+    .culture-section .section-head p { color: rgba(255,255,255,0.72); }
+    .culture-section .img-card { background: #2a2f57; border-color: rgba(255,255,255,0.1); }
+    .culture-section .img-card .card-body p { color: rgba(255,255,255,0.7); }
+    .culture-section .img-card .card-body .click-hint { color: var(--gold); }
+
+    .dayro-section {
+      background: radial-gradient(ellipse at 50% 30%, #3a2418 0%, #1a0f0a 55%, #0e0806 100%);
+      color: #FFE9C7;
+      padding-bottom: 130px;
+    }
+    .dayro-section .section-eyebrow { color: var(--gold); }
+    .dayro-section .section-head p { color: rgba(255,233,199,0.75); }
+    .dayro-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 40px;
+    }
+    .dayro-single {
+      width: min(500px, 90vw);
+      border-radius: 24px; overflow: hidden;
+      border: 1px solid rgba(255,193,69,0.3);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.6);
+      transition: transform .3s;
+      background: #2a1f18;
+    }
+    .dayro-single img {
+      width: 100%; height: auto; object-fit: contain;
+      display: block;
+      background: #2a1f18;
+    }
+    .dayro-single:hover { transform: scale(1.02); }
+    .dayro-text {
+      max-width: 680px; text-align: center;
+      font-size: 16px; line-height: 1.75; color: rgba(255,233,199,0.85);
+    }
+    .dayro-text strong { color: var(--gold); }
+    .dayro-tags {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px;
+    }
+    .dayro-tag {
+      font-family: var(--mono); font-size: 12.5px;
+      border: 1px solid rgba(255,193,69,0.4);
+      color: var(--gold);
+      padding: 6px 14px; border-radius: 999px;
+    }
+
+    /* ----- MODAL / POPUP ----- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+    .modal-overlay.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-content {
+      background: #fff;
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      border-radius: 24px;
+      overflow-y: auto;
+      position: relative;
+      animation: slideUp 0.3s ease;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-close {
+      position: sticky;
+      top: 12px;
+      float: right;
+      margin: 12px 16px 0 0;
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .modal-close:hover { transform: scale(1.1); }
+    .modal-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 24px 24px 0 0;
+    }
+    .modal-body { padding: 30px 32px 40px; }
+    .modal-body h2 {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--indigo);
+    }
+    .modal-body p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: rgba(36,27,47,0.8);
+    }
+    .modal-body .category-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: var(--saffron);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .modal-overlay.dark .modal-content { background: #2a2f57; }
+    .modal-overlay.dark .modal-body h2 { color: #fff; }
+    .modal-overlay.dark .modal-body p { color: rgba(255,255,255,0.8); }
+    .modal-overlay.dark .modal-close { background: var(--gold); color: var(--indigo); }
+
+    .music-float {
+      position: fixed; bottom: 30px; right: 30px;
+      z-index: 999;
+      background: rgba(27,31,59,0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 60px;
+      padding: 10px 18px 10px 22px;
+      display: flex; align-items: center; gap: 14px;
+      border: 1px solid rgba(255,193,69,0.3);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      color: #fff;
+    }
+    .music-float button {
+      background: var(--gold); border: none;
+      color: var(--indigo); font-size: 20px;
+      width: 36px; height: 36px; border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .music-float button:hover { background: #ffb82e; }
+    .music-float span { font-size: 13px; font-weight: 500; letter-spacing: 0.3px; }
+
+    footer {
+      background: var(--indigo); color: rgba(255,255,255,0.6);
+      text-align: center; padding: 40px 6%; font-size: 13.5px;
+    }
+    footer strong { color: #fff; }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ગુજરાત<span>.</span></div>
+  <div class="nav-links">
+    <a href="#economy">Economy</a>
+    <a href="#culture">Culture</a>
+    <a href="#dayro">Dayro</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">ek bharat, shreshtha gujarat</div>
+  <h1><span class="gu">ગુજરાત ની જાહોજલાલી</span>Vibrant. Prosperous. Timeless.</h1>
+  <p>From the salt flats of Kutch to the towers of GIFT City — a state that turned ambition into industry, and tradition into identity.</p>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</header>
+
+<!-- ECONOMY SECTION -->
+<section id="economy">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">Engine of India</span>
+    <h2>Where industry never stops</h2>
+    <p>Click on any card below to learn more about Gujarat's economic powerhouses.</p>
+  </div>
+  <div class="img-grid">
+    <!-- GIFT City -->
+    <div class="img-card reveal" data-modal="gift">
+      <div class="img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxXgNzCU_sjj6zZFrrTxFM5xQxY016tdIdUr77oH6Qwg&s=10" alt="GIFT City"></div>
+      <div class="card-body">
+        <h3>GIFT City</h3>
+        <p>India's first operational smart city and International Financial Services Centre...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+    <!-- Ports & Trade -->
+    <div class="img-card reveal" data-modal="ports">
+      <div class="img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRfB0sh5GcSd8W9l7J8CAFv49xPp0iq9XiB-xK88vdaQ&s=10" alt="Ports & Trade"></div>
+      <div class="card-body">
+        <h3>Ports &amp; Trade</h3>
+        <p>India's longest coastline at 1,600 km managing the country's largest maritime cargo...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+    <!-- Diamond Capital -->
+    <div class="img-card reveal" data-modal="diamond">
+      <div class="img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwSo3ketVx3GRVg38zV_KWK0j7e6UkmUgEmXlNWqPgRg&s=10" alt="Diamonds"></div>
+      <div class="card-body">
+        <h3>Diamond Capital</h3>
+        <p>Surat processes around 90% of all rough diamonds globally...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+    <!-- Pharma Powerhouse -->
+    <div class="img-card reveal" data-modal="pharma">
+      <div class="img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_HkpRPWkqge69EQX7KF9mlc9fB_BHXkPEB67z83C4Ow&s=10" alt="Pharma"></div>
+      <div class="card-body">
+        <h3>Pharma Powerhouse</h3>
+        <p>India's undisputed pharmaceutical powerhouse, accounting for about ⅓ of the country's drug manufacturing...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+    <!-- Textile Hub -->
+    <div class="img-card reveal" data-modal="textile">
+      <div class="img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYKKPZFyirwO60wtxgy0XsrVrswfXnh2QUFZ-ExkNsMw&s=10" alt="Textiles"></div>
+      <div class="card-body">
+        <h3>Textile Hub</h3>
+        <p>Home to over 108,000 textile units accounting for a massive share of India's cotton and man-made fiber...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+    <!-- Detroit of India -->
+    <div class="img-card reveal" data-modal="detroit">
+      <div class="img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD9Mya6-vJ3YtBtxAk02qALv05vE6bR7ekuFWwKNmiWA&s=10" alt="Auto manufacturing"></div>
+      <div class="card-body">
+        <h3>Detroit of India</h3>
+        <p>One of India's most vital automotive manufacturing hubs with explosive growth in vehicle production...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span></span><span></span><span></span></div>
+
+<!-- CULTURE SECTION -->
+<section id="culture" class="culture-section">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">Beyond the balance sheet</span>
+    <h2>A land carved by desert, sea and devotion</h2>
+    <p>Click on any card below to explore Gujarat's rich cultural and spiritual heritage.</p>
+  </div>
+  <div class="img-grid">
+    <!-- Rann of Kutch -->
+    <div class="img-card reveal" data-modal="rann">
+      <div class="img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-dpBYcY2s-NES-yugmaBY4evHcgONvMpaduTtbdlw4A&s=10" alt="Rann of Kutch"></div>
+      <div class="card-body">
+        <h3>Rann of Kutch</h3>
+        <p>The world's largest salt desert spanning over 26,000 km²...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+    <!-- Somnath Temple -->
+    <div class="img-card reveal" data-modal="somnath">
+      <div class="img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIV7VZrbrL1cmcS1e_fWrC2OYmAugTgO1phK8_zvy2Lg&s=10" alt="Somnath Temple"></div>
+      <div class="card-body">
+        <h3>Somnath Temple</h3>
+        <p>The first among the twelve holy Jyotirlinga shrines of Lord Shiva...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+    <!-- Statue of Unity -->
+    <div class="img-card reveal" data-modal="unity">
+      <div class="img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTM-Z_8wXGH9q9wGcfYQpbh-CYJWKQd2WSL1WhDwck6A&s=10" alt="Statue of Unity"></div>
+      <div class="card-body">
+        <h3>Statue of Unity</h3>
+        <p>The world's tallest statue standing at 182 meters...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+    <!-- Modhera Sun Temple -->
+    <div class="img-card reveal" data-modal="modhera">
+      <div class="img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjX0gp_naMb4fZd4iTTwnQlNMF64lt-J8y0p3jkk9qDA&s=10" alt="Modhera Sun Temple"></div>
+      <div class="card-body">
+        <h3>Modhera Sun Temple</h3>
+        <p>An 11th-century architectural masterpiece dedicated to the Sun God...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+    <!-- Dwarka -->
+    <div class="img-card reveal" data-modal="dwarka">
+      <div class="img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4HtfQ5GWmsspR_E-NoG_9QCLsbE93ahBvne6OgFZ0ww&s=10" alt="Dwarka"></div>
+      <div class="card-body">
+        <h3>Dwarka</h3>
+        <p>An ancient coastal city revered as Lord Krishna's legendary capital...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+    <!-- Gir National Park -->
+    <div class="img-card reveal" data-modal="gir">
+      <div class="img-wrap"><img src="https://images.unsplash.com/photo-1575550959106-5a7defe28b56?w=600&h=400&fit=crop&crop=center" alt="Gir National Park"></div>
+      <div class="card-body">
+        <h3>Gir National Park</h3>
+        <p>The only remaining natural habitat for the endangered Asiatic lion...</p>
+        <span class="click-hint">👆 Click to read more</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAYRO SECTION -->
+<section id="dayro" class="dayro-section">
+  <div class="section-head reveal">
+    <span class="section-eyebrow">The soul of the village square</span>
+    <h2 style="color:#FFE9C7;">Dayro</h2>
+    <p>Long before there were stages and speakers, Gujarat gathered in a circle.</p>
+  </div>
+  <div class="dayro-wrap">
+    <div class="dayro-single reveal">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3w67TupM0dcqBiRRyd2oHAtVpaDjv6ZQ8c___Pwx3Vw&s=10" alt="Dayro gathering">
+    </div>
+    <div class="dayro-text reveal">
+      <p><strong>Dayro</strong> is Gujarat's traditional open-air gathering — a circle of singers, poets, and storytellers seated together under the sky, trading folk songs (<strong>lok geet</strong>), couplets, and tales till the lanterns burn low. No stage, no hierarchy — just the circle, the dholak, and the voice passed from one performer to the next.</p>
+      <p style="margin-top:16px;">It's where Gujarat's oral history survives — same as its ports and its factories, another form of wealth the state has always known how to keep.</p>
+      <div class="dayro-tags">
+        <span class="dayro-tag">Lok Sahitya</span>
+        <span class="dayro-tag">Dholak &amp; Ektaro</span>
+        <span class="dayro-tag">Storytelling Circle</span>
+        <span class="dayro-tag">Open-air Tradition</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose">✕</button>
+    <img class="modal-img" id="modalImg" src="" alt="">
+    <div class="modal-body">
+      <span class="category-tag" id="modalCategory">Category</span>
+      <h2 id="modalTitle">Title</h2>
+      <p id="modalDesc">Description</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Built with <strong>❤</strong> by Jainil — a small local tribute to a big state.<br>
+  </footer>
+
+<div class="music-float" id="musicPlayer">
+  <span>🎵</span>
+  <button id="playBtn" aria-label="Toggle music">▶</button>
+  <span style="font-size:12px; opacity:0.7;">folk</span>
+</div>
+
+<script>
+  (function() {
+    // ----- REVEAL ON SCROLL -----
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('show');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+
+    // ----- MODAL DATA -----
+    const modalData = {
+      gift: {
+        category: 'Economy',
+        title: 'GIFT City',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxXgNzCU_sjj6zZFrrTxFM5xQxY016tdIdUr77oH6Qwg&s=10',
+        desc: 'GIFT City (Gujarat International Finance Tec-City) is India\'s first operational smart city and International Financial Services Centre (IFSC), located between Ahmedabad and Gandhinagar in Gujarat. Spanning 886 acres, it functions legally as a foreign financial territory to provide cross-border financial services, global IT operations, and tax-neutral investment opportunities.'
+      },
+      ports: {
+        category: 'Economy',
+        title: 'Ports & Trade',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRfB0sh5GcSd8W9l7J8CAFv49xPp0iq9XiB-xK88vdaQ&s=10',
+        desc: 'Gujarat boasts India\'s longest coastline at 1,600 km and manages the country\'s largest maritime cargo volume. It features one Major Port (Deendayal Port/Kandla) and over 40 Non-Major Ports governed by the Gujarat Maritime Board. These ports anchor the state\'s economy, handling critical energy, container, and bulk shipments.'
+      },
+      diamond: {
+        category: 'Economy',
+        title: 'Diamond Capital',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwSo3ketVx3GRVg38zV_KWK0j7e6UkmUgEmXlNWqPgRg&s=10',
+        desc: 'Surat, a coastal city in Gujarat, is universally known as the Diamond Capital of India and the world. It processes around 90% of all rough diamonds globally and employs over a million skilled artisans. Historically, the ancient city of Golconda was the original epicenter of diamond trading in India.'
+      },
+      pharma: {
+        category: 'Economy',
+        title: 'Pharma Powerhouse',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_HkpRPWkqge69EQX7KF9mlc9fB_BHXkPEB67z83C4Ow&s=10',
+        desc: 'Gujarat is India\'s undisputed pharmaceutical powerhouse, accounting for about ⅓ of the country\'s total drug manufacturing and nearly 31% of national pharma exports. The state houses over 4,000 manufacturing units—including highly regulated USFDA and WHO-GMP certified plants. Major hubs like Ahmedabad and Vadodara are home to industry giants such as Sun Pharmaceuticals, Zydus Lifesciences, and Torrent Pharmaceuticals.'
+      },
+      textile: {
+        category: 'Economy',
+        title: 'Textile Hub',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYKKPZFyirwO60wtxgy0XsrVrswfXnh2QUFZ-ExkNsMw&s=10',
+        desc: 'Gujarat is India\'s premier textile powerhouse, home to over 108,000 textile units and accounting for a massive share of the nation\'s cotton and man-made fiber production. Key centers include Ahmedabad, Surat, Vadodara, and Rajkot, which handle everything from ginning, spinning, weaving, processing, to high-end garmenting.'
+      },
+      detroit: {
+        category: 'Economy',
+        title: 'Detroit of India',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD9Mya6-vJ3YtBtxAk02qALv05vE6bR7ekuFWwKNmiWA&s=10',
+        desc: 'While Chennai is nationally renowned as the "Detroit of Asia/India", Gujarat has rapidly transformed into one of India\'s most vital automotive manufacturing hubs, often drawing comparisons to Detroit for its explosive growth in vehicle production.'
+      },
+      rann: {
+        category: 'Culture & Heritage',
+        title: 'Rann of Kutch',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-dpBYcY2s-NES-yugmaBY4evHcgONvMpaduTtbdlw4A&s=10',
+        desc: 'The Rann of Kutch in Gujarat is the world\'s largest salt desert, spanning over 26,000 km². It transforms from an impassable seasonal marshland during monsoons to a breathtaking expanse of cracked white salt in the winter. The region is famous for the Rann Utsav, wildlife like the Indian wild ass, and ancient history.'
+      },
+      somnath: {
+        category: 'Culture & Heritage',
+        title: 'Somnath Temple',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIV7VZrbrL1cmcS1e_fWrC2OYmAugTgO1phK8_zvy2Lg&s=10',
+        desc: 'The Somnath Temple, located in Prabhas Patan, Veraval, Gujarat, is the first among the twelve holy Jyotirlinga shrines of Lord Shiva. Situated along the Arabian Sea, it is renowned for its Maru-Gurjara (Chalukya) architecture, ancient Triveni Sangam (confluence of three rivers), and immense spiritual resilience.'
+      },
+      unity: {
+        category: 'Culture & Heritage',
+        title: 'Statue of Unity',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTM-Z_8wXGH9q9wGcfYQpbh-CYJWKQd2WSL1WhDwck6A&s=10',
+        desc: 'The Statue of Unity is the world\'s tallest statue, standing at 182 meters (597 feet). Located on the Sadhu Bet island in the Narmada River in Gujarat, it overlooks the Sardar Sarovar Dam. Dedicated to India\'s "Iron Man," Sardar Vallabhbhai Patel, the colossal monument honors his role in uniting the country\'s 562 princely states.'
+      },
+      modhera: {
+        category: 'Culture & Heritage',
+        title: 'Modhera Sun Temple',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjX0gp_naMb4fZd4iTTwnQlNMF64lt-J8y0p3jkk9qDA&s=10',
+        desc: 'The Modhera Sun Temple in Gujarat is an 11th-century architectural masterpiece dedicated to the Sun God, Surya. Built in 1026 CE by King Bhima I of the Solanki dynasty, the complex is located on the banks of the Pushpavati River and is famous for its astronomical precision and intricate carvings.'
+      },
+      dwarka: {
+        category: 'Culture & Heritage',
+        title: 'Dwarka',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4HtfQ5GWmsspR_E-NoG_9QCLsbE93ahBvne6OgFZ0ww&s=10',
+        desc: 'Dwarka is an ancient coastal city in Gujarat, revered as Lord Krishna\'s legendary capital and one of Hinduism\'s Char Dham pilgrimage sites. Located on the Arabian Sea in the Devbhumi Dwarka district, it is famous for the 5-story Dwarkadhish Temple and the underwater ruins believed to be Krishna\'s submerged kingdom.'
+      },
+      gir: {
+        category: 'Culture & Heritage',
+        title: 'Gir National Park',
+        img: 'https://images.unsplash.com/photo-1575550959106-5a7defe28b56?w=600&h=400&fit=crop&crop=center',
+        desc: 'Gir National Park, or Sasan Gir, is a 1,412 sq km wildlife sanctuary in Gujarat. Established in 1965, it is globally famous as the only remaining natural habitat for the endangered Asiatic lion. The park is also home to over 40 mammal species and 300+ bird species.'
+      }
+    };
+
+    // ----- MODAL ELEMENTS -----
+    const modal = document.getElementById('modal');
+    const modalClose = document.getElementById('modalClose');
+    const modalImg = document.getElementById('modalImg');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+
+    // ----- OPEN MODAL ON CARD CLICK -----
+    document.querySelectorAll('.img-card[data-modal]').forEach(card => {
+      card.addEventListener('click', function() {
+        const key = this.getAttribute('data-modal');
+        const data = modalData[key];
+        if (!data) return;
+
+        // Set content
+        modalImg.src = data.img;
+        modalImg.alt = data.title;
+        modalCategory.textContent = data.category;
+        modalTitle.textContent = data.title;
+        modalDesc.textContent = data.desc;
+
+        // Add dark class if culture
+        if (data.category === 'Culture & Heritage') {
+          modal.classList.add('dark');
+        } else {
+          modal.classList.remove('dark');
+        }
+
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    // ----- CLOSE MODAL -----
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ----- MUSIC PLAYER -----
+    const MUSIC_FILE = 'music.mp3';
+    const playBtn = document.getElementById('playBtn');
+    let audio = null;
+    let isPlaying = false;
+
+    function playMusic() {
+      if (!audio) {
+        audio = new Audio(MUSIC_FILE);
+        audio.loop = true;
+        audio.volume = 0.6;
+      }
+      audio.play().then(() => {
+        isPlaying = true;
+        playBtn.textContent = '⏸';
+      }).catch(() => {
+        isPlaying = false;
+        playBtn.textContent = '▶';
+      });
+    }
+
+    function pauseMusic() {
+      if (audio) {
+        audio.pause();
+        isPlaying = false;
+        playBtn.textContent = '▶';
+      }
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        pauseMusic();
+      } else {
+        playMusic();
+      }
+    });
+
+    document.addEventListener('click', function initAudio() {
+      if (!audio) playMusic();
+      document.removeEventListener('click', initAudio);
+    }, { once: true });
+
+    document.addEventListener('touchstart', function initTouch() {
+      if (!audio) playMusic();
+      document.removeEventListener('touchstart', initTouch);
+    }, { once: true });
+
+    window.addEventListener('beforeunload', function() {
+      if (audio) { audio.pause(); audio = null; }
+    });
+  })();
+</script>
+</body>
+</html>
